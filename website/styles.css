@@ -80,6 +80,11 @@ p { margin: 0; }
 .skip-link:focus { top: 12px; }
 :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 
+/* ── Page container (docs / cli / security / legal / 404) ──
+   Was referenced by those pages but never defined, so their content ran
+   flush against the viewport edge. */
+.container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
 /* ── Nav ── */
 .site-nav {
   position: sticky;
@@ -110,6 +115,8 @@ p { margin: 0; }
   margin-right: auto;
 }
 .brand img { width: 26px; height: 26px; }
+.brand .mark { width: 26px; height: 26px; flex: none; }
+.brand em { font-style: normal; color: var(--signal); }
 .nav-toggle {
   display: none;
   background: none;
@@ -747,3 +754,35 @@ p { margin: 0; }
   }
   .ticker-track { animation: none; flex-wrap: wrap; width: auto; }
 }
+
+/* ── No-JS fallback for the phone nav ──
+   app.js adds .js to <html>; without it the toggle cannot work, so keep the
+   links visible (wrapped under the brand) instead of hiding them. */
+@media (max-width: 680px) {
+  html:not(.js) .site-nav { height: auto; }
+  html:not(.js) .nav-inner { flex-wrap: wrap; padding: 10px 16px; }
+  html:not(.js) .nav-toggle { display: none; }
+  html:not(.js) .nav-links {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}
+
+/* Wide docs/legal tables scroll inside their own box on phones instead of
+   widening the whole page. */
+@media (max-width: 680px) {
+  .docs-content table, .legal-content table { display: block; overflow-x: auto; }
+  .docs-content td code { overflow-wrap: anywhere; }
+}
+@media (max-width: 680px) {
+  .container:not(.footer-grid) { padding: 0 18px; }
+}
+
+/* Footer brand keeps the mark and wordmark on one line. */
+.footer-grid > .footer-brand > a.brand { display: inline-flex; padding: 0; color: var(--text); }

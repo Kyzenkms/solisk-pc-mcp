@@ -3,37 +3,29 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Page not found | PC Control MCP" />
-    <title>Not found | PC Control MCP</title>
-    <meta name="theme-color" content="#030808" />
+    <meta name="description" content="Page not found | Solisk" />
+    <title>Not found | Solisk</title>
+    <meta name="theme-color" content="#070c0d" />
     <meta name="robots" content="noindex" />
-    <link rel="icon" href="assets/logo.svg?v=2" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=101" />
-    <script defer src="app.js"></script>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css?v=102" />
+    <script defer src="/app.js?v=102"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-nav">
       <nav class="nav-inner" aria-label="Primary">
-        <a class="brand" href="index.html"
-          ><img src="assets/logo.svg?v=2" alt="" /><span>PC Control MCP</span></a
-        ><button
-          class="nav-toggle"
-          type="button"
-          aria-label="Open navigation"
-          aria-expanded="false"
-        >
-          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <a class="brand" href="/" aria-label="Solisk home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0E1B1D" /><path d="M11 9 L5 16 L11 23" fill="none" stroke="#66E3D3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M21 9 L27 16 L21 23" fill="none" stroke="#9EDE8A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg><span>solisk<em>.</em></span></a>
+        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
-        <div class="nav-links">
-          <a href="index.html">Product</a
-          ><a href="docs.html">Docs</a
-          ><a href="security.html">Security</a
-          ><a
-            class="nav-cta"
-            href="https://github.com/Kyzenkms/solisk-pc-mcp/releases/latest"
-            >Download</a
-          >
+        <div class="nav-links" id="nav-links">
+          <a href="/">Product</a>
+          <a href="/docs.html">Docs</a>
+          <a href="/cli.html">CLI</a>
+          <a href="/security.html">Security</a>
+          <a href="/index.html#faq">FAQ</a>
+          <a class="nav-cta" href="https://github.com/Kyzenkms/solisk-pc-mcp">GitHub</a>
         </div>
       </nav>
     </header>
@@ -47,8 +39,8 @@
             model are one click away.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="index.html">Back to product</a
-            ><a class="button" href="docs.html">Read the docs</a>
+            <a class="button primary" href="/">Back to product</a
+            ><a class="button" href="/docs.html">Read the docs</a>
           </div>
         </div>
       </header>
@@ -56,19 +48,20 @@
     <footer class="footer">
       <div class="container footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="index.html"
-            ><img src="assets/logo.svg?v=2" alt="" /><span>PC Control MCP</span></a
-          >
-          <p>Open-source MCP runtime for trusted AI access to Windows.</p>
+          <a class="brand" href="/" aria-label="Solisk home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0E1B1D" /><path d="M11 9 L5 16 L11 23" fill="none" stroke="#66E3D3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M21 9 L27 16 L21 23" fill="none" stroke="#9EDE8A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg><span>solisk<em>.</em></span></a>
+          <p>Open-source MCP server that lets AI clients work with files and apps on your PC — with scoped keys and local approval.</p>
         </div>
         <div>
-          <h3>Docs</h3>
-          <a href="docs.html">Documentation</a
-          ><a href="security.html">Security</a>
+          <h3>Product</h3>
+          <a href="/">Overview</a><a href="/docs.html">Documentation</a><a href="/cli.html">Headless CLI</a><a href="/index.html#faq">FAQ</a>
         </div>
         <div>
-          <h3>Legal</h3>
-          <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+          <h3>Project</h3>
+          <a href="https://github.com/Kyzenkms/solisk-pc-mcp">GitHub</a><a href="https://www.npmjs.com/package/solisk">npm</a><a href="https://github.com/Kyzenkms/solisk-pc-mcp/releases">Releases</a><a href="https://registry.modelcontextprotocol.io/?q=solisk">MCP Registry</a><a href="mailto:kyzenkms@duck.com">Contact</a>
+        </div>
+        <div>
+          <h3>Trust</h3>
+          <a href="/security.html">Security</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><span>© 2026 Solisk · MIT License</span>
         </div>
       </div>
     </footer>

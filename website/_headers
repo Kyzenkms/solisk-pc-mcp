@@ -1,0 +1,19 @@
+# Response headers for Cloudflare Pages / Workers Static Assets.
+# Ignored by other static hosts. HSTS should ALSO be enabled at the zone level:
+# Cloudflare dashboard → SSL/TLS → Edge Certificates → HTTP Strict Transport Security.
+#
+# CSP notes:
+# - scripts are same-origin files only (no inline JS); JSON-LD blocks are data, not scripts.
+# - static.cloudflareinsights.com / cloudflareinsights.com allow Cloudflare Web Analytics if enabled.
+# - styles.css pulls Google Fonts for the docs/legal pages.
+# - 'unsafe-inline' for styles covers inline SVG presentation and copy-button fallback styling.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+
+/assets/*
+  Cache-Control: public, max-age=604800

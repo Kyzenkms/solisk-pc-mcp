@@ -1,460 +1,461 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Solisk connects AI clients to files and desktop tools on your PC. Start locally or self-host the open-source MCP relay."
-    />
-    <title>Solisk PC Control MCP | AI access to your files and apps</title>
-    <meta name="theme-color" content="#070c0d" />
-    <meta
-      property="og:title"
-      content="Solisk PC Control MCP | AI access to your files and apps"
-    />
-    <meta
-      property="og:description"
-      content="Connect your AI to local files and Windows desktop tools. MIT-licensed runtime and relay, with local and self-hosted connection options."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://solisk.org/" />
-    <meta property="og:image" content="https://solisk.org/assets/hero-showcase.png" />
-    <link rel="canonical" href="https://solisk.org/" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://solisk.org/assets/hero-showcase.png" />
-    <link rel="icon" href="assets/logo.svg?v=2" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=101" />
-    <script
-      defer
-      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
-    ></script>
-    <script
-      defer
-      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
-    ></script>
-    <script defer src="app.js"></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-nav">
-      <nav class="nav-inner" aria-label="Primary">
-        <a class="brand" href="index.html"
-          ><img src="assets/logo.svg?v=2" alt="PC Control MCP logo" /><span>PC Control MCP</span></a
-        ><button
-          class="nav-toggle"
-          type="button"
-          aria-label="Open navigation"
-          aria-expanded="false"
-        >
-          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-        </button>
-        <div class="nav-links">
-          <a href="#tools">Tools</a
-          ><a href="#path">How it works</a
-          ><a href="#deploy">Deploy</a
-          ><a href="docs.html">Docs</a
-          ><a href="security.html">Security</a
-          ><a
-            class="nav-cta"
-            href="cli.html"
-            >Install CLI</a
-          >
-        </div>
-      </nav>
-    </header>
-    <main id="main">
-      <section class="hero">
-        <div class="hero-copy" data-hero>
-          <div class="eyebrow">Solisk / CLI + Windows desktop</div>
-          <h1>Give your AI a <em>Windows machine.</em></h1>
-          <p>
-            Read a project file, inspect a Git diff, or work with Windows apps
-            from your AI client. Start locally or run your own open-source relay.
-            Choose permissions before granting access.
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="cli.html">Install the CLI</a
-            ><a class="button" href="docs.html">Read setup guide</a>
-          </div>
-          <div class="release-note">
-            <b>macOS / Linux / Windows</b> · public release · MIT licensed
-          </div>
-        </div>
-        <div class="console" data-hero role="img" aria-label="Example relay session showing allowed and gated tool calls">
-          <div class="console-bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span>relay — mcp.solisk.org</span>
-            <span class="console-live">EXAMPLE</span>
-          </div>
-          <div class="console-body">
-            <div class="url-label">MCP endpoint</div>
-            <div class="url">https://mcp.solisk.org/mcp/workspace-id</div>
-            <div class="console-stats">
-              <div><b>97</b><span>tools</span></div>
-              <div><b>ASK</b><span>approval</span></div>
-              <div><b>TLS</b><span>transport</span></div>
-            </div>
-            <div class="log">
-              <div><span class="ok">ALLOW</span> read_file · project/README.md</div>
-              <div><span class="warn">ASK</span> run_command · awaiting owner</div>
-              <div><span class="ok">ALLOW</span> get_system_info · 143ms</div>
-            </div>
-          </div>
-        </div>
-      </section>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Solisk — Let your AI work with files and apps on your PC</title>
+<meta name="description" content="Solisk is an open-source MCP server that connects AI clients like Claude, ChatGPT and Cursor to your PC — files, Git, shell and desktop tools, with scoped keys and local approval." />
+<link rel="canonical" href="https://solisk.org/" />
+<meta name="theme-color" content="#070c0d" />
+<meta property="og:site_name" content="Solisk" />
+<meta property="og:title" content="Solisk — Let your AI work with files and apps on your PC" />
+<meta property="og:description" content="Approval-gated PC control for AI clients. An open-source MCP server with a Windows control room, scoped keys and local approval of shell commands." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://solisk.org/" />
+<meta property="og:image" content="https://solisk.org/assets/og-card.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1376" />
+<meta property="og:image:height" content="768" />
+<meta property="og:image:alt" content="Solisk — PC control for AI clients" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Solisk — Let your AI work with files and apps on your PC" />
+<meta name="twitter:description" content="Approval-gated PC control for AI clients. Open-source MCP server with scoped keys and local approval of shell commands." />
+<meta name="twitter:image" content="https://solisk.org/assets/og-card.png" />
+<meta name="twitter:image:alt" content="Solisk — PC control for AI clients" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="landing.css?v=2" />
+<script src="landing.js?v=2"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Solisk",
+  "alternateName": "Solisk PC Control MCP",
+  "description": "Open-source MCP server that lets AI clients like Claude, ChatGPT and Cursor work with files, Git, shell and desktop tools on your PC, with scoped keys and local approval of shell commands.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, Linux, macOS",
+  "softwareVersion": "1.0.4",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://solisk.org/",
+  "downloadUrl": "https://www.npmjs.com/package/solisk",
+  "installUrl": "https://www.npmjs.com/package/solisk",
+  "codeRepository": "https://github.com/Kyzenkms/solisk-pc-mcp",
+  "image": "https://solisk.org/assets/og-card.png",
+  "screenshot": "https://solisk.org/assets/hero-showcase.png",
+  "softwareRequirements": "Node.js 22.5 or later",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is my PC exposed to the internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A hosted relay or public tunnel makes authenticated PC tools reachable remotely, even without opening an inbound router port. For local-only use, keep the HTTP bind on loopback and disable relay, tunnel and Tailscale exposure, or use local stdio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can the AI actually do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Available tools depend on the platform and configuration. Use scoped keys and file-path rules, but do not treat them as an OS sandbox around shell or desktop access. Approval is tool-specific; read the trust boundaries first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to approve every command?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In approval mode, supported shell commands pause until you approve them locally in the Windows control room or the web dashboard. You choose the approval mode during solisk setup. Approval is not a universal gate for every tool, so keep scopes and allowed folders narrow too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which clients work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any MCP client — Claude, ChatGPT, Cursor, or a local stdio/HTTP client. Remote clients need one URL plus a key or OAuth sign-in. See the setup guide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Solisk does not require a separate user account. Credentials are generated locally and presented to the selected relay during authentication. Your AI client may require its own account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Windows warn about the installer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The installer is unsigned, so SmartScreen flags it. Install only the official build from GitHub and compare its SHA-256 hash with the release's SHA256SUMS.txt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Solisk is free and MIT-licensed. The hosted relay is free during the beta, and self-hosting the relay is always available."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+<div class="bg-fx" aria-hidden="true"></div>
 
-      <section class="clients" aria-label="Supported AI clients">
-        <div class="clients-inner">
-          <span>PLUGS INTO</span>
-          <div class="client-marks">
-            <a href="docs.html#connect" aria-label="Claude setup"
-              ><img src="assets/logos/claude.svg" alt="Claude"
-            /></a>
-            <a href="docs.html#connect" aria-label="ChatGPT setup"
-              ><img src="assets/logos/chatgpt.svg" alt="ChatGPT"
-            /></a>
-            <a href="docs.html#connect" aria-label="Cursor setup"
-              ><img src="assets/logos/cursor.svg" alt="Cursor"
-            /></a>
-          </div>
-          <span>+ ANY MCP CLIENT</span>
-        </div>
-      </section>
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="index.html" aria-label="Solisk home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0E1B1D"/><path d="M11 9 L5 16 L11 23" fill="none" stroke="#66E3D3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 9 L27 16 L21 23" fill="none" stroke="#9EDE8A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>solisk<em>.</em></span>
+    </a>
+    <nav id="site-menu" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="docs.html">Docs</a>
+      <a href="cli.html">CLI</a>
+      <a href="security.html">Security</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu">
+      <svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <a class="btn btn-ghost" href="https://github.com/Kyzenkms/solisk-pc-mcp" target="_blank" rel="noopener">
+      <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
 
-      <figure class="showcase" data-reveal>
-        <img src="assets/hero-showcase.png" alt="Your desk under scoped control — dashboard, terminal and PC in one view" loading="lazy" />
-        <figcaption>Your desk, under scoped control. The client sees tools — the machine stays yours.</figcaption>
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <a class="eyebrow no-underline" href="https://registry.modelcontextprotocol.io/?q=solisk" target="_blank" rel="noopener">
+            <span class="dot"></span> Listed on the MCP Registry
+          </a>
+          <h1>Let your AI work with files and apps on <span class="grad">your PC</span></h1>
+          <p class="lede">Solisk connects Claude, ChatGPT, Cursor and other MCP clients to your machine — files, Git, shell and Windows desktop tools. Each client gets only the access you grant, and shell commands can wait for your approval, right on your PC, before they run.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#install">Get started</a>
+            <a class="btn btn-ghost" href="https://www.npmjs.com/package/solisk" target="_blank" rel="noopener">View on npm</a>
+          </div>
+          <div class="hero-points">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> You approve shell commands locally</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Free &amp; open source (MIT)</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Windows · Linux · macOS</span>
+          </div>
+        </div>
+
+        <div class="term" role="group" aria-label="Install and configuration commands">
+          <div class="term-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>terminal — install solisk</span></div>
+          <div class="term-body">
+            <div class="term-label">Install</div>
+            <div class="code-row">
+              <pre><span class="prompt">$</span> <span class="cmd">npm install -g solisk</span>
+<span class="prompt">$</span> <span class="cmd">solisk setup</span>  <span class="cmt"># configure identity &amp; approval mode</span></pre>
+              <button class="copy-btn" type="button" data-copy="npm install -g solisk&#10;solisk setup" aria-label="Copy install commands">Copy</button>
+            </div>
+            <div class="term-label">Add to your AI client (stdio)</div>
+            <div class="code-row">
+              <pre>{
+  <span class="key">"mcpServers"</span>: {
+    <span class="key">"solisk"</span>: {
+      <span class="key">"command"</span>: <span class="str">"solisk"</span>,
+      <span class="key">"args"</span>: [<span class="str">"--mode=stdio"</span>]
+    }
+  }
+}</pre>
+              <button class="copy-btn" type="button" data-copy='{
+  "mcpServers": {
+    "solisk": {
+      "command": "solisk",
+      "args": ["--mode=stdio"]
+    }
+  }
+}' aria-label="Copy MCP configuration">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="clients" role="group" aria-label="Compatible AI clients">
+        <span>Works with the AI clients you already use:</span>
+        <span class="chip">Claude</span>
+        <span class="chip">ChatGPT</span>
+        <span class="chip">Cursor</span>
+        <span class="chip">Any MCP client</span>
+      </div>
+
+      <figure class="shot reveal">
+        <img src="assets/hero-showcase.png" alt="The Solisk Windows control room — manage connections and watch AI sessions live" width="1376" height="768" fetchpriority="high" />
+        <figcaption><span><b>The Windows control room.</b> Manage connections, approve shell commands and watch sessions live.</span><span>Also available as a web dashboard</span></figcaption>
       </figure>
+    </div>
+  </div>
 
-      <section class="section" id="tools">
-        <div class="wrap">
-          <div class="eyebrow">Capabilities</div>
-          <h2>Full machine context, one protocol surface.</h2>
-          <p class="lede">
-            Pick single capabilities or compose operator workflows. Every
-            request still crosses authentication, scopes, path policy, and
-            optional local approval.
-          </p>
-          <div class="bento">
-            <article class="cell cell-fs" data-reveal>
-              <h3>Filesystem</h3>
-              <p>
-                Read, write, patch, search, move, and inspect files inside
-                boundaries you define. Nothing outside allowed paths.
-              </p>
-              <div class="tags">read_file · patch_file · grep · list_dir</div>
-              <pre><code><span class="k">read_file</span>  project/README.md    → 2.1 KB
-<span class="k">patch_file</span> config.json  @@ -4 lines
-<span class="k">grep</span>       "TODO" src/          → 11 hits</code></pre>
-            </article>
-            <article class="cell cell-shell" data-reveal>
-              <h3>Shell &amp; processes</h3>
-              <p>
-                Approved commands, background work, process inspection.
-              </p>
-              <pre><code><span class="k">$</span> run_command
-<span class="k">$</span> list_processes
-<span class="k">$</span> get_env</code></pre>
-            </article>
-            <article class="cell cell-a" data-reveal>
-              <h3>Screen &amp; input</h3>
-              <p>Capture displays, read visible text, drive mouse and keyboard.</p>
-              <div class="tags">take_screenshot · key_press</div>
-            </article>
-            <article class="cell cell-b" data-reveal>
-              <h3>Network &amp; web</h3>
-              <p>Call HTTP services, inspect connections, expose local ports.</p>
-              <div class="tags">http_get · expose_port</div>
-            </article>
-            <article class="cell cell-c" data-reveal>
-              <h3>System</h3>
-              <p>Hardware, disks, battery, apps, clipboard, notifications.</p>
-              <div class="tags">get_system_info · show_notification</div>
-            </article>
-            <article class="cell cell-d" data-reveal>
-              <h3>Memory &amp; git</h3>
-              <p>Persistent task context plus full repository operations.</p>
-              <div class="tags">memory_set · git_diff</div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker-track" id="tickerTrack">
-          <span><b>97 tools</b></span><span>read_file</span><span>write_file</span><span>patch_file</span><span>grep</span><span>run_command</span><span>list_processes</span><span>kill_process</span><span>take_screenshot</span><span>read_screen_text</span><span>key_press</span><span>mouse_click</span><span>http_get</span><span>http_post</span><span>web_search</span><span>expose_port</span><span>get_system_info</span><span>get_clipboard</span><span>show_notification</span><span>memory_set</span><span>memory_get</span><span>git_status</span><span>git_diff</span><span>git_commit</span><span>hash_file</span><span>list_dir</span><span>get_env</span><span>open_url</span><span>play_sound</span><span>lock_screen</span>
-        </div>
+  <!-- ============ FEATURES ============ -->
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span> Features</span>
+        <h2>One connection, <span class="grad">your whole PC</span></h2>
+        <p class="lede">Instead of a separate integration for every app, your AI gets a single, permissioned set of tools for the machine it is helping you with.</p>
       </div>
-
-      <section class="section" id="path">
-        <div class="wrap path-grid">
-          <div class="path-sticky">
-            <div class="eyebrow">Request path</div>
-            <h2>What happens after you connect.</h2>
-            <p>
-              No hidden desktop session. The client speaks MCP, policy
-              decides, Windows returns a structured result.
-            </p>
-            <a class="button" href="docs.html#connect">Connect a client</a>
-            <figure class="side-fig" data-reveal>
-              <img src="assets/step-connect.png" alt="Client plugs into the PC over one MCP connection" loading="lazy" />
-            </figure>
-          </div>
-          <div>
-            <article class="step" data-reveal>
-              <span class="step-n">1</span>
-              <div>
-                <h3>Configure</h3>
-                <p>Add the endpoint and bearer key to Claude, ChatGPT, Cursor, or any MCP client.</p>
-                <pre><code>"url": "https://mcp.solisk.org/mcp/workspace-id"</code></pre>
-              </div>
-            </article>
-            <article class="step" data-reveal>
-              <span class="step-n">2</span>
-              <div>
-                <h3>Discover</h3>
-                <p>The client opens an MCP session and lists the tools you enabled — nothing more.</p>
-                <pre><code>tools/list → read_file, run_command, …</code></pre>
-              </div>
-            </article>
-            <article class="step" data-reveal>
-              <span class="step-n">3</span>
-              <div>
-                <h3>Request</h3>
-                <p>The model picks a tool and sends typed arguments. The runtime checks key scope, paths, and approval mode.</p>
-                <pre><code>{ "name": "read_file", "arguments": { "path": "README.md" } }</code></pre>
-              </div>
-            </article>
-            <article class="step" data-reveal>
-              <span class="step-n">4</span>
-              <div>
-                <h3>Execute or deny</h3>
-                <p>Allowed calls run and return JSON-RPC results. Denied or unapproved calls return an error — nothing executes.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="deploy">
-        <div class="wrap">
-          <h2>One runtime, three boundaries.</h2>
-          <p class="lede">
-            Managed relay, your own relay, or pure loopback. Execution stays
-            on your machine in every mode.
-          </p>
-          <div class="mode-rows">
-            <a class="mode-row" href="docs.html#onboarding" data-reveal>
-              <div>
-                <h3><small>01 · MANAGED</small>Solisk hosted</h3>
-                <p>Stable public URL, no router config, no VPS. Recommended starting point.</p>
-              </div>
-              <span class="go" aria-hidden="true">→</span>
-            </a>
-            <a class="mode-row" href="docs.html#self-hosting" data-reveal>
-              <div>
-                <h3><small>02 · OWNED</small>Self-hosted</h3>
-                <p>Your domain, your Linux VPS, Docker + automatic HTTPS. Full lifecycle control.</p>
-              </div>
-              <span class="go" aria-hidden="true">→</span>
-            </a>
-            <a class="mode-row" href="docs.html#onboarding" data-reveal>
-              <div>
-                <h3><small>03 · OFFLINE</small>Local only</h3>
-                <p>Same-PC clients over localhost:3000. No relay, no account, no network.</p>
-              </div>
-              <span class="go" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="security">
-        <div class="wrap sec-grid">
-          <div class="sec-sticky">
-            <h2>Power without invisible permission.</h2>
-            <p>
-              PC access is dangerous when authority is vague. Credentials,
-              scopes, boundaries, and approval mode stay visible.
-            </p>
-            <a class="button" href="security.html">Read security model</a>
-            <figure class="side-fig" data-reveal>
-              <img src="assets/step-authorize.png" alt="Illustration of local approval for supported actions" loading="lazy" />
-            </figure>
-          </div>
-          <dl class="sec-list">
-            <div data-reveal>
-              <dt class="t">Authenticate every client</dt>
-              <dd class="d">HTTP clients authenticate with keys or OAuth. Registered relay API keys are hashed; local config credentials are stored in plaintext files.</dd>
-            </div>
-            <div data-reveal>
-              <dt class="t">Grant only required tools</dt>
-              <dd class="d">Scoped keys constrain categories: file read, shell, input, system, network, screenshots.</dd>
-            </div>
-            <div data-reveal>
-              <dt class="t">Keep execution local</dt>
-              <dd class="d">Tools execute on your PC. TLS terminates at the relay, which can see forwarded requests and results; this is not end-to-end encryption.</dd>
-            </div>
-            <div data-reveal>
-              <dt class="t">Revoke on demand</dt>
-              <dd class="d">Regenerating a device URL kills the old room, drops sessions, and mints a new device identity.</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <section class="section" id="operators">
-        <div class="wrap">
-          <h2>Built for people who run machines.</h2>
-          <figure class="showcase slim" data-reveal>
-            <img src="assets/step-control.png" alt="Human and agent hands sharing one keyboard — you approve, it executes" loading="lazy" />
-          </figure>
-          <div class="snap-row" data-reveal>
-            <article class="snap-card">
-              <span>DEVELOPERS</span>
-              <h3>Controlled repo, terminal, and test-env access for coding agents.</h3>
-            </article>
-            <article class="snap-card">
-              <span>OPERATIONS</span>
-              <h3>Auditable support workflows with approval before sensitive actions.</h3>
-            </article>
-            <article class="snap-card">
-              <span>LABS</span>
-              <h3>Repeatable data, app, and device workflows across Windows machines.</h3>
-            </article>
-            <article class="snap-card">
-              <span>SELF-HOSTERS</span>
-              <h3>Own relay, domain, credentials, and state. No mandatory accounts.</h3>
-            </article>
-          </div>
-          <div class="snap-hint">SCROLL →</div>
-        </div>
-      </section>
-
-      <section class="section" id="source">
-        <div class="wrap oss-grid">
-          <div data-reveal>
-            <h2>Own the whole path.</h2>
-            <p>
-              MIT-licensed core: local runtime, relay, scopes, and
-              self-hosting. The full source is public on GitHub today,
-              with builds and docs in every release.
-            </p>
-            <div class="hero-actions">
-              <a class="button primary" href="https://github.com/Kyzenkms/solisk-pc-mcp">View on GitHub</a
-              ><a class="button" href="docs.html#self-hosting">Self-host guide</a>
-            </div>
-          </div>
-          <div class="tree" data-reveal role="img" aria-label="Repository layout">
-            <header>solisk-pc-mcp · public on GitHub</header>
-            <pre><code><b>desktop-app/</b>   Windows control surface
-<b>relay-server/</b>  WebSocket + MCP relay
-<b>tools/</b>         97 local capabilities
-<b>lib/</b>           security and transport
-<b>SECURITY.md</b>    threat boundaries
-<b>LICENSE</b>        MIT</code></pre>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="faq">
-        <div class="wrap">
-          <h2>Questions.</h2>
-          <div class="faq-list">
-            <details>
-              <summary>Is my PC exposed to the internet?</summary>
-              <p>
-                A hosted relay or public tunnel makes authenticated PC tools
-                reachable remotely, even without opening an inbound router port.
-                For local-only use, keep the HTTP bind on loopback and disable
-                relay, tunnel and Tailscale exposure, or use local stdio.
-              </p>
-            </details>
-            <details>
-              <summary>What can the AI actually do?</summary>
-              <p>
-                Available tools depend on the platform and configuration.
-                Use scoped keys and file-path rules, but do not treat them as
-                an OS sandbox around shell or desktop access. Approval is
-                tool-specific; read the <a href="security.html">trust boundaries</a> first.
-              </p>
-            </details>
-            <details>
-              <summary>Which clients work?</summary>
-              <p>
-                Any MCP client — Claude connectors, ChatGPT, Cursor, local
-                HTTP. One URL plus a bearer key.
-                <a href="docs.html#connect">Setup guide</a>.
-              </p>
-            </details>
-            <details>
-              <summary>Do I need an account?</summary>
-              <p>
-                Solisk does not require a separate user account. Credentials
-                are generated locally and presented to the selected relay
-                during authentication. Your AI client may require its own account.
-              </p>
-            </details>
-            <details>
-              <summary>Why does Windows warn about the installer?</summary>
-              <p>
-                The installer is unsigned, so SmartScreen flags it. Install
-                only the official build from GitHub and verify the checksum.
-              </p>
-            </details>
-            <details>
-              <summary>What does it cost?</summary>
-              <p>
-                Core is MIT-licensed; the hosted relay is free during beta.
-                Self-hosting is always available.
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section class="cta">
-        <div class="wrap">
-          <h2>Deploy globally. <em>Keep authority local.</em></h2>
-          <a class="button primary" href="cli.html">Install the CLI</a
-          ><a class="button" href="https://github.com/Kyzenkms/solisk-pc-mcp/releases/latest">Windows installer</a
-          >
-          <div class="release-note">macOS / Linux / Windows · see release notes for versions and platform capabilities</div>
-        </div>
-      </section>
-    </main>
-    <footer class="footer">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand" href="index.html"
-            ><img src="assets/logo.svg?v=2" alt="PC Control MCP logo" /><span>PC Control MCP</span></a
-          >
-          <p>
-            Scoped AI control for Windows environments — explicit,
-            local-first, and yours to host.
-          </p>
-        </div>
-        <div>
-          <h3>Product</h3>
-          <a href="docs.html">Documentation</a
-          ><a href="security.html">Security</a
-          ><a href="https://github.com/Kyzenkms/solisk-pc-mcp/releases"
-            >Releases</a
-          >
-        </div>
-        <div>
-          <h3>Project</h3>
-          <a href="https://github.com/Kyzenkms/solisk-pc-mcp">GitHub</a
-          ><a href="docs.html#self-hosting">Self-host</a
-          ><a href="mailto:kyzenkms@duck.com">Contact</a>
-        </div>
-        <div>
-          <h3>Legal</h3>
-          <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a
-          ><span>© <span data-year></span></span>
-        </div>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /><path d="M9 15h6M9 11h2" /></svg></div>
+          <h3>Files &amp; Git</h3>
+          <p>Your AI can read project files, inspect a Git diff, and write and verify documents — like turning a CSV into a finished Markdown report.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></svg></div>
+          <h3>Desktop control</h3>
+          <p>Windows desktop tools for the apps on your machine, with native screenshot and input tools on macOS as well.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-5-6-5" /><path d="M12 19h8" /></svg></div>
+          <h3>Shell, with approval</h3>
+          <p>Run shell commands through your AI — and approve supported commands locally in the control room before they run.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5Z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></svg></div>
+          <div class="big">97 tools</div>
+          <p>The full native toolset on Windows. Linux and macOS get the portable tools plus shell — run <span class="inline-code">solisk --list-tools</span> to see your machine's inventory.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z" /></svg></div>
+          <h3>Local or remote</h3>
+          <p>Start on the same machine with stdio. When a client needs a remote URL, use the hosted relay — or run your own, it's included and MIT-licensed.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></div>
+          <h3>Keys that fit</h3>
+          <p>Scoped client keys with fail-closed defaults and zero-downtime rotation, plus remembered devices — every client gets exactly the access you grant.</p>
+        </article>
       </div>
-    </footer>
-  </body>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section id="how" class="pt-sm">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span> How it works</span>
+        <h2>Connected in <span class="grad">three steps</span></h2>
+        <p class="lede">No separate integration per app. Add Solisk once, approve once, and your AI can start with a simple read-only task.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <img src="assets/step-connect.png" alt="Adding the Solisk MCP URL as a connector in an AI client" width="1024" height="1024" loading="lazy" />
+          <div class="step-body">
+            <span class="num">Step 1 — Connect</span>
+            <h3>Add Solisk to your AI client</h3>
+            <p>Install the CLI and add the <code>solisk</code> entry to your client's MCP config — or paste the MCP URL from your running instance as a remote connector.</p>
+          </div>
+        </article>
+        <article class="step reveal">
+          <img src="assets/step-authorize.png" alt="Approving the Solisk connection in the authorization flow" width="1024" height="1024" loading="lazy" />
+          <div class="step-body">
+            <span class="num">Step 2 — Authorize</span>
+            <h3>Approve once</h3>
+            <p>Complete the client's authorization flow and confirm the folders and access you are granting. Scoped keys keep each client inside its own fence.</p>
+          </div>
+        </article>
+        <article class="step reveal">
+          <img src="assets/step-control.png" alt="Watching a live Solisk session and its tool calls in the control room" width="1024" height="1024" loading="lazy" />
+          <div class="step-body">
+            <span class="num">Step 3 — Control</span>
+            <h3>Put your AI to work</h3>
+            <p>Your client lists Solisk's tools — ask it to read a file and summarize it. Watch sessions and tool calls live in the control room as it works.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSTALL ============ -->
+  <section id="install" class="pt-sm">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span> Install</span>
+        <h2>Two ways in, <span class="grad">same engine</span></h2>
+        <p class="lede">Developers can live in the CLI. Everyone else can point and click.</p>
+      </div>
+      <div class="install-grid">
+        <article class="install-card reveal">
+          <h3>CLI — Windows, Linux &amp; macOS</h3>
+          <p>One global install, then the setup wizard configures your identity and approval mode.</p>
+          <div class="mini-term">
+            <div class="code-row">
+              <pre><span class="prompt">$</span> npm install -g solisk
+<span class="prompt">$</span> solisk setup</pre>
+              <button class="copy-btn" type="button" data-copy="npm install -g solisk&#10;solisk setup" aria-label="Copy CLI install commands">Copy</button>
+            </div>
+          </div>
+          <div class="mini-term">
+            <div class="code-row">
+              <pre><span class="cmt"># remote / HTTP clients</span>
+<span class="prompt">$</span> solisk --mode=http
+<span class="prompt">$</span> solisk dashboard   <span class="cmt"># in a second terminal</span></pre>
+              <button class="copy-btn" type="button" data-copy="solisk --mode=http&#10;solisk dashboard" aria-label="Copy HTTP mode commands">Copy</button>
+            </div>
+          </div>
+          <p class="req">Requires Node ≥ 22.5. Nothing else — no Docker, no reverse proxy needed for local use. <a href="cli.html">CLI reference →</a></p>
+          <div class="cta-row start">
+            <a class="btn btn-primary" href="https://www.npmjs.com/package/solisk" target="_blank" rel="noopener">Get it on npm</a>
+          </div>
+        </article>
+        <article class="install-card reveal">
+          <h3>Windows GUI — the control room</h3>
+          <p>Prefer an installer? The Windows app is a point-and-click control room running the same engine as the CLI: manage connections and approve supported shell commands locally.</p>
+          <div class="mini-term">
+            <pre><span class="cmt"># 1. download "PC Control MCP Setup … .exe" from the latest release</span>
+<span class="cmt"># 2. already have the CLI? install it silently:</span>
+<span class="prompt">&gt;</span> solisk gui setup --installer <span class="str">"&lt;path-to-downloaded-installer.exe&gt;"</span></pre>
+          </div>
+          <p class="req">For Windows 10/11 x64. The installer is unsigned, so SmartScreen may warn — compare its SHA-256 with <code>SHA256SUMS.txt</code> from the same release. On Linux and macOS, use the CLI plus the web dashboard — the same control room in a browser.</p>
+          <div class="cta-row start">
+            <a class="btn btn-primary" href="https://github.com/Kyzenkms/solisk-pc-mcp/releases/latest" target="_blank" rel="noopener">Download the installer</a>
+            <a class="btn btn-ghost" href="https://github.com/Kyzenkms/solisk-pc-mcp/releases" target="_blank" rel="noopener">All releases</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECURITY ============ -->
+  <section id="security" class="pt-sm">
+    <div class="wrap">
+      <div class="sec-band reveal">
+        <span class="eyebrow"><span class="dot"></span> Security</span>
+        <h2>Powerful access, <span class="grad">fenced in</span></h2>
+        <p class="lede">PC access is powerful, so Solisk is built around explicit grants. Start with a test folder, grant narrowly, and widen only what you trust.</p>
+        <div class="sec-grid">
+          <div class="sec-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+            <div><b>Allowed folders only</b><p>File tools stay inside the paths you allow — the built-in demo proves a path outside the allowed folder is denied.</p></div>
+          </div>
+          <div class="sec-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+            <div><b>Approval mode</b><p>Manage connections and approve supported shell commands locally, in the GUI or web control room.</p></div>
+          </div>
+          <div class="sec-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+            <div><b>Scoped keys, fail-closed</b><p>Owner and scoped client keys authenticate HTTP clients; remote connectors sign in with OAuth. Defaults deny, not allow.</p></div>
+          </div>
+          <div class="sec-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+            <div><b>Honest sessions</b><p>Live session counts are exact on every surface, idle ghosts expire after 10 minutes, and tool calls are audit-logged.</p></div>
+          </div>
+        </div>
+        <p class="more-link"><a href="security.html">Read the full security model →</a><a href="https://github.com/Kyzenkms/solisk-pc-mcp/blob/main/SECURITY.md" target="_blank" rel="noopener">Report a vulnerability →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="pt-sm">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span> FAQ</span>
+        <h2>Questions, <span class="grad">answered</span></h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Is my PC exposed to the internet?</summary>
+          <p>A hosted relay or public tunnel makes authenticated PC tools reachable remotely, even without opening an inbound router port. For local-only use, keep the HTTP bind on loopback and disable relay, tunnel and Tailscale exposure, or use local stdio.</p>
+        </details>
+        <details>
+          <summary>What can the AI actually do?</summary>
+          <p>Available tools depend on the platform and configuration. Use scoped keys and file-path rules, but do not treat them as an OS sandbox around shell or desktop access. Approval is tool-specific; read the <a href="security.html">trust boundaries</a> first.</p>
+        </details>
+        <details>
+          <summary>Do I have to approve every command?</summary>
+          <p>In approval mode, supported shell commands pause until you approve them locally in the Windows control room or the web dashboard. You choose the approval mode during <code>solisk setup</code>. Approval is not a universal gate for every tool, so keep scopes and allowed folders narrow too.</p>
+        </details>
+        <details>
+          <summary>Which clients work?</summary>
+          <p>Any MCP client — Claude, ChatGPT, Cursor, or a local stdio/HTTP client. Remote clients need one URL plus a key or OAuth sign-in. See the <a href="docs.html#connect">setup guide</a>.</p>
+        </details>
+        <details>
+          <summary>Do I need an account?</summary>
+          <p>Solisk does not require a separate user account. Credentials are generated locally and presented to the selected relay during authentication. Your AI client may require its own account.</p>
+        </details>
+        <details>
+          <summary>Why does Windows warn about the installer?</summary>
+          <p>The installer is unsigned, so SmartScreen flags it. Install only the official build from GitHub and compare its SHA-256 hash with the release's SHA256SUMS.txt.</p>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <p>Solisk is free and MIT-licensed. The hosted relay is free during the beta, and self-hosting the relay is always available.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="pt-sm">
+    <div class="wrap center">
+      <div class="cta-banner reveal">
+        <img src="assets/hero-dark.svg" alt="Solisk PC Control MCP — CLI-first MCP server for your PC" width="1200" height="360" loading="lazy" />
+      </div>
+      <h2 class="cta-title">Give your AI <span class="grad">hands</span></h2>
+      <p class="lede center-block">Free, open source, and running on your machine in minutes — with you approving what it runs.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#install">Install Solisk</a>
+        <a class="btn btn-ghost" href="https://github.com/Kyzenkms/solisk-pc-mcp" target="_blank" rel="noopener">Star on GitHub</a>
+        <a class="btn btn-ghost" href="https://registry.modelcontextprotocol.io/?q=solisk" target="_blank" rel="noopener">MCP Registry</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="wordmark small" href="index.html">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0E1B1D"/><path d="M11 9 L5 16 L11 23" fill="none" stroke="#66E3D3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 9 L27 16 L21 23" fill="none" stroke="#9EDE8A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>solisk<em>.</em></span>
+      </a>
+      <small>Solisk PC Control MCP — an MCP server that lets AI clients work with files and apps on your PC.</small>
+      <small>© 2026 Solisk · Released under the MIT License</small>
+    </div>
+    <nav class="links" aria-label="Footer">
+      <a href="docs.html">Docs</a>
+      <a href="cli.html">CLI</a>
+      <a href="security.html">Security</a>
+      <a href="#faq">FAQ</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://github.com/Kyzenkms/solisk-pc-mcp" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/solisk" target="_blank" rel="noopener">npm</a>
+      <a href="https://registry.modelcontextprotocol.io/?q=solisk" target="_blank" rel="noopener">MCP Registry</a>
+      <a href="https://github.com/Kyzenkms/solisk-pc-mcp/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="mailto:kyzenkms@duck.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+</body>
 </html>
