@@ -1,9 +1,13 @@
+// Marks JS as available so CSS can collapse the phone nav behind the toggle.
+document.documentElement.classList.add("js");
+
 const toggle = document.querySelector(".nav-toggle");
 const links = document.querySelector(".nav-links");
 
 toggle?.addEventListener("click", () => {
   const open = links.classList.toggle("open");
   toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
 });
 
 links?.addEventListener("click", (event) => {
