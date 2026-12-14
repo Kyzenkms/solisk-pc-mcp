@@ -10,6 +10,8 @@
 "use strict";
 
 const TOOL_SCOPE = {
+  desktop_status: "pc:desktop:read", desktop_audio_status: "pc:desktop:read",
+  desktop_layout: "pc:desktop:layout", desktop_audio: "pc:desktop:audio",
   // File access
   read_file: "pc:file:read", read_file_lines: "pc:file:read", read_binary_file: "pc:file:read",
   hash_file: "pc:file:read", read_json: "pc:file:read", file_exists: "pc:file:read", get_file_info: "pc:file:read",
@@ -79,6 +81,10 @@ function toolScopeOf(name) {
 //   * "*"            → explicit grant-all.
 function hasScope(scopes, name) {
   const arr = Array.isArray(scopes) ? scopes : [];
+  // New desktop operations have no legacy grants. Keep resource-only clients read-only.
+  if (name === "desktop_audio" || name === "desktop_layout") {
+    return arr.includes("*") || arr.includes("mcp:tools") || arr.includes(toolScopeOf(name));
+  }
   if (arr.includes("*") || arr.includes("mcp:tools") || arr.includes("mcp:resources")) return true;
   const required = toolScopeOf(name);
   if (!required) return UNRESTRICTED_TOOLS.has(name);
