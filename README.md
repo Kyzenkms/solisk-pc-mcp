@@ -197,13 +197,41 @@ flowchart TB
 | OS | CLI (`solisk`) | Web dashboard (`/app`) | GUI | Tools |
 |:---|:---:|:---:|:---:|---|
 | **Windows 10/11 x64** | ✅ local + relay + tunnel | ✅ | ✅ full control room | **97** native |
-| **Linux** | ✅ server · stdio · tunnels · Tailscale | ✅ | ❌ — `solisk gui` refuses, points to `/app` | Portable tools + `shell_exec` |
-| **macOS** | ✅ server · stdio | ✅ | ❌ — same | Portable tools + `shell_exec` + native screenshot/input implementations |
+| **Linux** | ✅ server · stdio · tunnels · Tailscale | ✅ | ❌ — `solisk gui` refuses, points to `/app` | Portable tools + `shell_exec`, PipeWire audio, X11 layouts and status |
+| **macOS** | ✅ server · stdio | ✅ | ❌ — same | Portable tools + `shell_exec` + native screenshot/input, audio, layouts and status |
 
 Windows-only implementations stay off elsewhere. macOS includes native screenshot
 and input tools that need Screen Recording and Accessibility permissions. Run
 `solisk --list-tools` for the actual inventory on your machine. Platform support
 does not imply identical tool behavior or security coverage.
+
+### Arrange a workspace on macOS or Linux
+
+Try this with a spare, resizable window in front. Ask your MCP client to
+**preview the left half of the desktop, show the target coordinates and wait**.
+Once the window you want is in front, ask it to apply the layout and report
+the measured position. Each call targets the window active at that moment.
+A preview does not reserve the window or require confirmation for a later call.
+
+| Tool | Example arguments | Required scope |
+| --- | --- | --- |
+| `desktop_status` | `{}` | `pc:desktop:read` |
+| `desktop_layout` | `{"layout":"left"}` for preview, add `"apply":true` to move and resize | `pc:desktop:layout` |
+| `desktop_audio_status` | `{}` | `pc:desktop:read` |
+| `desktop_audio` | `{"action":"level","percent":35}`, `{"action":"mute"}` or `{"action":"unmute"}` | `pc:desktop:audio` |
+
+Layouts are `left`, `right`, `center` and `fill`. Check `after` and `exact` in the result.
+Window managers, title bars and minimum sizes can change the final rectangle.
+macOS targets the main display's visible frame and needs Accessibility and
+Automation permission for System Events. X11 uses the entire virtual screen,
+which can span monitors. Linux needs `/usr/bin/xdotool` for window management
+and `/usr/bin/wpctl` (WirePlumber) for PipeWire audio. Wayland and headless
+sessions do not support these window operations. Status reports helper presence,
+not permission or device readiness. Run Solisk in your logged-in user session.
+
+Use the existing authenticated MCP connection. The dashboard lists the tools
+and scopes. No extra port is needed. Stdio trusts the launching process.
+Only grant layout or audio scopes to clients you trust to change the desktop.
 
 ### Requirements
 

@@ -60,3 +60,27 @@ test("read-only scopes cannot actuate the desktop locally or through relay",() =
     assert.equal(hasScope(["pc:desktop:layout"],"desktop_layout"),true);
   }
 });
+
+test("macOS compiles the actual window and volume scripts without controlling a user session", {
+  skip: process.platform !== "darwin",
+}, async () => {
+  const { execFileSync } = require("node:child_process");
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const dir = fs.mkdtempSync(path.join(require("node:os").tmpdir(),"solisk-jxa-"));
+  let n = 0;
+  try {
+    const run = async (_,args) => {
+      const js = args[0] === "-l";
+      execFileSync("/usr/bin/osacompile",["-o",path.join(dir,String(n++)+".scpt"),...args]);
+      return js ? JSON.stringify({id:"7",bounds:[0,0,800,600],actual:[0,0,400,600]}) : "32, false";
+    };
+    await get("darwin",{},run,"desktop_layout")({layout:"right"});
+    for (const args of [{action:"mute"},{action:"unmute"},{action:"level",percent:36}]) {
+      await get("darwin",{},run,"desktop_audio")(args);
+    }
+    assert.equal(n,7);
+  } finally {
+    fs.rmSync(dir,{recursive:true,force:true});
+  }
+});

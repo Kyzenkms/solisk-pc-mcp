@@ -48,11 +48,5 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq xdotool openbox xterm xvfb xauth ffmpeg x11-xserver-utils
+          sudo apt-get install -y -qq xdotool openbox xterm xvfb xauth x11-xserver-utils
           xvfb-run -a -s "-screen 0 1280x720x24" bash test/desktop-demo.sh
-      - uses: actions/upload-artifact@v4
-        if: runner.os == 'Linux'
-        with:
-          name: linux-window-layout
-          path: ${{ runner.temp }}/layout.mp4
-          retention-days: 3
