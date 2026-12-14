@@ -46,6 +46,14 @@ test("CLI stdio initializes, lists tools and reads a fixture without protocol er
   await client.connect(transport);
   assert.equal(client.getServerVersion().version, pkg.version);
   const { tools } = await client.listTools();
+  if (["darwin","linux"].includes(process.platform)) {
+    for (const name of ["desktop_layout","desktop_audio","desktop_audio_status","desktop_status"]) {
+      assert.ok(tools.some(tool => tool.name === name), name);
+    }
+    const status = await client.callTool({ name:"desktop_status", arguments:{} });
+    assert.equal(status.structuredContent.platform, process.platform);
+    assert.ok(status.structuredContent.freeDiskBytes >= 0);
+  } else assert.ok(!tools.some(tool => tool.name === "desktop_layout"));
   assert.ok(tools.some((tool) => tool.name === "read_file"));
   const result = await client.callTool({ name: "read_file", arguments: { path: fixture } });
   assert.notEqual(result.isError, true);

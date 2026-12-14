@@ -9,6 +9,7 @@ const { spawnSync } = require("node:child_process");
 
 const root = path.resolve(__dirname, "..");
 const suites = [
+  "test/unit/desktop.test.js",
   "test/unit/permissions.test.js",
   "test/unit/shell_approval.test.js",
   "test/unit/security.test.js",
