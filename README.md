@@ -15,6 +15,8 @@
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-listed-4FD1B5?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=solisk)
 [![Glama](https://glama.ai/mcp/servers/Kyzenkms/solisk-pc-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Kyzenkms/solisk-pc-mcp)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-kyzenkms-solisk-pc-mcp-74045007/badge.svg)](https://www.tensorblock.co/mcp/servers/github-kyzenkms-solisk-pc-mcp-74045007)
+
 [Install](#install) · [Windows GUI](#windows-gui) · [Connect an AI](#connect-an-ai) · [Security](#security-model) · [Self-host](#self-host-the-relay) · [CLI](#cli-reference) · [FAQ](#faq)
 
 </div>
